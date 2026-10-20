@@ -1,0 +1,10 @@
+# ONNX export and inference (optional).
+# Install into the project environment in addition to requirements.txt:
+#   python -m pip install -r requirements-onnx.txt
+#
+# Not part of the serving image, which runs the sklearn pipeline directly.
+# NumPy stays on 1.x (from requirements.txt), which these versions support.
+
+skl2onnx==1.17.0
+onnx==1.16.2
+onnxruntime==1.19.2

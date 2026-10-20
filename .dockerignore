@@ -1,0 +1,26 @@
+# Keep the image small and free of local state.
+# Only the files the Dockerfile copies are needed; everything else is excluded.
+
+.git
+.github
+.venv
+venv
+env
+__pycache__
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.coverage
+coverage.xml
+*.log
+logs
+mlruns
+mlflow.db
+data
+reports
+tests
+notebooks
+
+# Models: include only the final pipeline used for serving
+models/*
+!models/final

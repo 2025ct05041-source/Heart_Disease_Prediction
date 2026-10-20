@@ -1,0 +1,30 @@
+# Optional Ingress. Requires the ingress-nginx controller to be installed.
+#
+# Install the controller on Docker Desktop or Minikube:
+#   Docker Desktop:  kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/controller-v1.11.2/deploy/static/provider/cloud/deploy.yaml
+#   Minikube:        minikube addons enable ingress
+#
+# Apply with:       kubectl apply -f k8s/ingress.yaml
+#
+# Test with a Host header, which avoids editing the hosts file:
+#   curl.exe -H "Host: heart.local" http://localhost/health
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: heart-disease-api
+  labels:
+    app: heart-disease-api
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: heart.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: heart-disease-api
+                port:
+                  number: 80

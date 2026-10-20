@@ -1,0 +1,117 @@
+# Kubernetes manifests for the Heart Disease prediction API.
+#
+# Apply with:   kubectl apply -f k8s/deployment.yaml
+#
+# Two Services select the same pods:
+#   heart-disease-api      ClusterIP     used by the Ingress (k8s/ingress.yaml)
+#   heart-disease-api-lb   LoadBalancer  direct access on localhost:80 (Docker Desktop
+#                                        or Minikube with "minikube tunnel")
+# Use one exposure method at a time, because both would claim port 80 on localhost.
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heart-disease-api
+  labels:
+    app: heart-disease-api
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: heart-disease-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0   # keep serving while new pods start
+      maxSurge: 1
+  template:
+    metadata:
+      labels:
+        app: heart-disease-api
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001        # matches the non-root user in the Dockerfile
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: heart-disease-api:1.0.0
+          # Local images: Docker Desktop and Minikube (after "minikube image load")
+          # use the image without pulling it from a registry.
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: MODEL_PATH
+              value: /app/models/final/heart_disease_pipeline.joblib
+            - name: DECISION_THRESHOLD
+              value: "0.5"
+          readinessProbe:          # pod receives traffic only once the model is loaded
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+          livenessProbe:           # restart the pod if the process stops responding
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 20
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp      # writable scratch space for a read-only root filesystem
+      volumes:
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-disease-api
+  labels:
+    app: heart-disease-api
+spec:
+  type: ClusterIP
+  selector:
+    app: heart-disease-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: heart-disease-api-lb
+  labels:
+    app: heart-disease-api
+spec:
+  type: LoadBalancer
+  selector:
+    app: heart-disease-api
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

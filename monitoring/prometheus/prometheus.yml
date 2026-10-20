@@ -1,0 +1,12 @@
+# Prometheus configuration for the monitoring demo.
+# Scrapes the API's /metrics endpoint. "api" is the Compose service name.
+
+global:
+  scrape_interval: 5s          # short interval so the demo dashboard updates quickly
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: heart-disease-api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["api:8000"]

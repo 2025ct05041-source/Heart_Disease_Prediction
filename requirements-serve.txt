@@ -1,0 +1,16 @@
+# Runtime dependencies for the prediction API container.
+# The numeric libraries must match requirements.txt, because the saved
+# pipeline is a pickle and loads reliably only with the versions it was trained with.
+
+numpy==1.26.4
+pandas==2.2.3
+scikit-learn==1.5.2
+joblib==1.4.2
+
+# Web API
+fastapi==0.115.0
+uvicorn==0.30.6
+pydantic==2.9.2
+
+# Metrics for Prometheus
+prometheus-client==0.20.0
