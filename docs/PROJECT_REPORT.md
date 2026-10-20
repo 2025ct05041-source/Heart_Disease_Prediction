@@ -2,10 +2,10 @@
 
 | | |
 |---|---|
-| **Course** | MLOps, Semester 3 |
-| **Author** | `<NAME, ROLL NUMBER>` |
-| **Date** | `<DATE>` |
-| **Repository** | `<REPO_URL>` |
+| **Course** | AIMLCZG523 - MLOps |
+| **Author** | `KALAIARASI M, 2025CT05041` |
+| **Date** | `20 October 2026` |
+| **Repository** | `https://github.com/2025ct05041-source/Heart_Disease_Prediction` |
 | **Dataset** | UCI Heart Disease, Cleveland subset (`processed.cleveland.data`) |
 
 > **Note on this document.** Items in `[square brackets]` or marked **TBD** must be filled in from your own run before submission. The methods, code paths and setup steps describe the delivered code. Numerical results come from running `train_final_model.py`, `tune_and_select_models.py` and `track_experiments.py`, which you should copy into Section 9.
