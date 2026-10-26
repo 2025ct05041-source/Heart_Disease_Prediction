@@ -13,7 +13,7 @@ services:
     build: .
     image: heart-disease-api:1.0.0
     ports:
-      - "8000:8000"
+      - "8001:8000"
     environment:
       LOG_LEVEL: INFO
     healthcheck:
@@ -26,7 +26,7 @@ services:
   prometheus:
     image: prom/prometheus:v2.54.1
     ports:
-      - "9090:9090"
+      - "9091:9090"
     volumes:
       - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
     depends_on:
@@ -35,7 +35,7 @@ services:
   grafana:
     image: grafana/grafana:11.2.0
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       GF_SECURITY_ADMIN_USER: admin
       # Demo credential only. Change it before any shared use.

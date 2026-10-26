@@ -155,7 +155,7 @@ def create_app(model_path: Path | None = None, log_stream: IO[str] | None = None
             "model_version": getattr(app.state, "model_version", "unknown"),
         }
 
-    @app.get("/metrics", include_in_schema=False)
+    @app.get("/metrics", include_in_schema=True)
     def metrics_endpoint() -> Response:
         return Response(generate_latest(registry), media_type=CONTENT_TYPE_LATEST)
 
